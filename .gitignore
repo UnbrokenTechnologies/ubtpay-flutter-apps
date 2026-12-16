@@ -1,0 +1,45 @@
+# Secrets & local signing
+.env
+.env.*
+!.env.example
+config/sandbox.json
+config/production.json
+*.jks
+*.keystore
+key.properties
+android/key.properties
+android/app/*.jks
+android/app/*.keystore
+
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+**/build/
+app/build/
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/android/.gradle/
+app/android/.kotlin/
+**/.kotlin/
+app/android/local.properties
+app/android/gradlew
+app/android/gradlew.bat
+!app/android/gradlew
+!app/android/gradlew.bat
+
+# Backend Node
+backend/node_modules/
+backend/dist/
+backend/coverage/
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+*.log
+*.iml
+.idea/
+.vscode/

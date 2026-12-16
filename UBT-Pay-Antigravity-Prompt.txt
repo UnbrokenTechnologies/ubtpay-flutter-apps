@@ -1,0 +1,66 @@
+ANTIGRAVITY MASTER PROMPT | UBT Pay | Flutter Android
+
+Act as the implementing Flutter engineer, backend integration engineer and QA engineer. Work directly in my Windows workspace using PowerShell. Explain progress and any manual actions in simple Bengali. Build a working Android app with the functionality of my supplied UBT Pay web project. Continue through implementation, tests and packaging. A plan, screenshots, scaffold, or WebView wrapper alone will not satisfy this task.
+
+1. Workspace and evidence
+
+Locate ubtpay-main/ or extract ubtpay-main.zip safely to a new source directory if needed. Preserve all existing source, git history, web deployment and live data. Create sibling ubtpay_flutter/ for the entire new solution, including any optional backend adapter in backend/. Resume existing mobile work without overwriting it. Do not run flutter create in the web project. Do not push, deploy, run production migrations or make real payments.
+
+Read AGENTS.md, package.json, src/routes (including _authenticated and admin.*), src/components, src/hooks, src/styles.css, src/lib/*.functions.ts, *.server.ts, src/integrations/supabase/types.ts, supabase/migrations and relevant drizzle migrations. Trace actual UI actions through their data calls. Treat README, roadmap and marketing claims as leads. Create docs/PARITY.md with a row per route and action, web file, Flutter screen, role, backend contract, test and status. Include disabled, missing, simulated and web-only behaviour. Reconcile conflicting schema evidence before writing data. Keep updating the matrix. Proceed immediately with independent work when a dependency is absent.
+
+2. Build the mobile experience
+
+Use Flutter stable, null-safe Dart, Material 3, Riverpod, go_router and supabase_flutter with compatible maintained packages. Commit a lockfile locally if using version control, without publishing anything. Use feature folders, repositories, typed models, shared UI and separate demo and remote implementations. Use native Flutter screens. Preserve UBT Pay branding, logo, blue gradients, green accents, light/dark themes and typography from src/styles.css. Use licensed Flutter-compatible DM Sans and Plus Jakarta Sans font files or document a fallback. Match actual labels, validations, currency, dates, status colours and action order. Use Indian rupee formatting and exact money conversions. Design for small phones, large text, keyboards, safe areas, Android back, loading, empty, error, retry and offline states.
+
+Suggested navigation is Home, Pay, Wallet, History and More. Keep notifications visible and all other actions reachable. Implement these flows, including every underlying control found in source.
+
+* Public home, services and service detail by slug, offers, company/contact, about, privacy, refund, cookies, disclaimer and terms. Reuse company settings, active campaigns and banners. Keep web-specific metadata and ad settings editable by authorised admins. Document browser-only rendering differences.
+* Mobile number plus password login, remember choice, full name/mobile/email/password/confirmation signup, referral handling as implemented, email OTP verification and resend, forgot password, reset link into Android, session restoration, refresh, logout and protected redirects. Match auth.tsx and reset-password.tsx. Use secure session storage, clear private state on logout, never store passwords.
+* Dashboard with live wallet summary, service shortcuts, recent activity, promotions, saved billers and reminders. Load active categories/providers from the backend. Check electricity, water, gas, broadband, mobile, DTH, FASTag, insurance, credit card, municipal tax and education against actual catalogue availability. Support additional categories dynamically.
+* Category to provider search to consumer input with category-specific label and validation. Fetch and review customer, bill number, provider, period, due date, amount and consumer number. Preserve save/reuse biller, confirmation, wallet balance check, Razorpay choice, pending/cancelled/failed handling, receipt and history refresh. Match web filters, transaction details, receipt export/share and repeat actions where present.
+* Wallet balance, Razorpay top-up, ledger and transaction details. Cashback rules and history, referral code/share/history, offers and coupon behaviour, daily check-in, streaks, spin wheel, points redemption, reward settings and histories. Use server results for reward outcomes.
+* Bill reminders and scheduling, notifications and read state, profile, settings, activity logs, private KYC upload/status, support ticket creation, conversation and replies. Match file limits and storage policies. Adapt browser notifications to Android permissions and delivery. Document any push service or server scheduler still needed.
+* Role-protected admin dashboard, users, wallets and ledger, orders and payments, KYC queue and decisions, support, catalogue, marketing, rewards, company, ads and SEO management. Mirror actual admin filters and allowed mutations. Enforce roles on the backend for every operation, including direct deep links. Do not add privileges.
+
+3. Integrate with the existing backend
+
+Use the same Supabase project and accounts when configured. Map all relevant tables, RLS, RPC arguments, enums, storage paths and refresh behaviour from the source. Verify access with isolated test accounts. No duplicate production database. Never embed a service role, Razorpay secret, SMTP credential, signing secret or admin token in Dart, assets, logs, git or dart-defines. Supply public configuration examples and server-only environment templates separately.
+
+The web app uses TanStack server functions. Do not invent public REST URLs or call generated internal RPC paths. If stable mobile endpoints are absent, implement a separate versioned HTTPS adapter with tests and deployment instructions inside backend/. Reuse or port the existing server logic for signInWithMobile, requestPasswordReset, fetchBill, createRazorpayCheckout and verifyRazorpayPayment. Trace public marketing and SEO reads as well. Document request/response examples with dummy data. Authenticate protected calls with verified Supabase tokens, derive user identity server-side, validate input and rate-limit auth. Preserve password reset and Android redirect allowlists.
+
+The ZIP calls send-email-otp and verify-email-otp but lacks supabase/functions source. Verify deployed contracts if authorised and available. Otherwise provide compatible server implementations with expiry, one-time use, attempt and resend limits, server-enforced verification and configuration instructions. Do not bypass verification or expose OTPs. Mark remote integration unverified until tested.
+
+Inspect pay_bill, pay_bill_for_user, razorpay_settle_order, wallet_topup, daily_checkin, spin_wheel and redeem_points against migrations and actual hook usage. Preserve privileged boundaries. Never expose direct arbitrary wallet credit. Use the actual wallet screen's Razorpay flow. If an existing RPC would allow unsafe changes, document a minimal server-side fix separately and disable affected live operations pending validation.
+
+4. Payment correctness and test modes
+
+IMPORTANT. src/lib/bills.server.ts derives sample bills from a hash. This is simulated data. Keep this behaviour in a clearly labelled isolated demo with no live money, real KYC data or production writes. Never charge against generated bills. Provide a runnable demo without secrets, a sandbox configuration for integration tests, and a production configuration that fails closed on missing dependencies. Never silently fall back to fake success. A signed demo APK must show DEMO and use a distinct app ID and filename.
+
+Use the supported native Razorpay Flutter checkout for sandbox and configured live use. Server creates orders, validates bill ownership and amount, checks signature, order, currency, amount and capture, and settles once atomically. Use paise at the gateway boundary. Handle duplicate callbacks, webhook retries, network loss and app restart via idempotency and order reconciliation. Keep gateway collection and provider settlement separate. Only show bill paid after verified provider confirmation. If a real bill fetch/payment/status provider is absent, supply an adapter interface and tested fake, block live bill payments and list the missing provider requirements. Never claim a provider connection from Razorpay alone.
+
+5. Windows setup without Android Studio or emulator
+
+Use only Antigravity terminal, PowerShell, Flutter SDK, compatible JDK, Android SDK Command-line Tools, platform-tools, required Android SDK platform/build-tools and the Gradle wrapper. No Android Studio, AVD, emulator, Docker requirement for mobile builds or paid build service. Do not require a connected phone to compile an APK.
+
+Create reusable scripts under scripts/ and a short Bengali WINDOWS_SETUP.md. Detect installed versions and paths first. Use official sources for missing tools. Resolve JDK, Gradle, Android Gradle Plugin, compileSdk, minSdk, NDK and build-tools compatibility from the generated Flutter project and dependencies. Install only required SDK packages. Avoid hardcoded machine-specific paths. Preserve existing PATH entries. Handle paths with spaces. Include these steps in setup.ps1 and explain any manual licence or USB approval.
+
+- Check Get-Command flutter, java, adb and sdkmanager.bat, then flutter --version and java -version.
+- Ensure the Android command-line tools layout is <SDK>\cmdline-tools\latest\bin\sdkmanager.bat. Configure JAVA_HOME, ANDROID_HOME and PATH. Use flutter config --android-sdk and flutter config --jdk-dir with resolved paths.
+- Run sdkmanager.bat --sdk_root=<SDK> for platform-tools, platforms;android-<requiredAPI> and build-tools;<requiredVersion> with PowerShell quoting. Resolve actual versions before executing. Run flutter doctor --android-licenses interactively, then flutter doctor -v. Diagnose Android toolchain errors separately from unrelated desktop or IDE warnings.
+- If this host cannot run Windows commands, still deliver all scripts and exact Windows instructions. Run available checks locally and state which checks remain.
+
+6. Verification without an emulator
+
+Create check.ps1 to run flutter pub get, required code generation, dart format, flutter analyze, flutter test and a demo debug APK build. Check exit codes and stop on failure. Include unit and widget tests for routes, auth errors, bill validation, reward limits, wallet shortage, duplicate checkout events, KYC access, admin denial and small-screen layouts. Test backend contracts separately. Optional Chrome preview may use a demo-only adapter for unsupported plugins. Never use browser preview as evidence of Android payment functionality.
+
+Provide run-phone.ps1 and integration tests. On a physical Android phone enable developer options and USB debugging, connect a data cable, accept the RSA prompt, run adb devices -l and flutter devices. Support selecting the real device ID. Run flutter run -d <id> and flutter test integration_test -d <id> with the correct demo or sandbox flags. Explain Windows USB drivers, unauthorised devices and reconnecting. Test deep links, OTP, permissions, receipt sharing, checkout cancellation and app resume. If no phone is connected, continue packaging and report device checks pending.
+
+7. Signed APK release
+
+Create build-release.ps1 supporting Demo, Sandbox and Production, plus install-phone.ps1. Document exact commands for each. Use a configurable application ID. Confirm an existing distribution ID and signing key before producing an update. For first release provide an interactive keytool flow for a new private keystore outside the repository. Never overwrite a key. Document secure backup for future updates. Read credentials from ignored local signing configuration or protected environment. Configure the actual Gradle Kotlin/Groovy release signing block. No debug key fallback for release. Allow debug builds without release secrets.
+
+Run flutter build apk --release with the selected configuration to produce a universal APK. Provide optional split APK and AAB commands. Verify with apksigner verify --verbose --print-certs and compare the intended signer. Print actual APK path, package ID, version, size and SHA-256 via Get-FileHash. Install with adb -s <id> install -r using the real output path. Never uninstall automatically to resolve a signature mismatch. Explain versionCode increments and future update commands. If release credentials are unavailable, build a debug demo APK and report the exact remaining signing steps. Do not label it release.
+
+8. Final handover
+
+Deliver complete source, backend adapter, public config samples, gitignore, tests, scripts, parity matrix and beginner Bengali README. Include copy-paste PowerShell commands from a fresh terminal for setup, offline demo UI checks, physical phone testing, release signing, APK build, install and future updates. Provide actual test results, any APK paths and a clear list of pending credentials, provider integrations and device checks. Never mark unexecuted tests as passed. Fix errors you can reproduce and continue until all locally achievable work is done. Start by inspecting the supplied web source now.

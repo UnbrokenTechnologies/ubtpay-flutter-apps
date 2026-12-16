@@ -1,0 +1,8 @@
+{
+  "APP_ENV": "sandbox",
+  "APP_NAME": "UBT Pay",
+  "SUPABASE_URL": "https://ysxklxprjhddxrdjzwsd.supabase.co",
+  "SUPABASE_PUBLISHABLE_KEY": "REPLACE_WITH_SUPABASE_ANON_OR_PUBLISHABLE_KEY",
+  "API_BASE_URL": "http://127.0.0.1:8787",
+  "ALLOW_DEMO_FALLBACK": "false"
+}
